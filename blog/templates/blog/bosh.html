@@ -1,0 +1,18 @@
+{% extends 'blog/asosiy.html' %}
+
+{% block sarlavha %}Bosh Sahifa - Blog{% endblock %}
+
+{% block kontent %}
+    <h2>📝 So'nggi Postlar</h2>
+
+    {% for post in postlar %}
+        <div class="post-card">
+            <h3>{{ post.sarlavha }}</h3>
+            <p class="post-meta">
+                👤 {{ post.muallif }} | 📅 {{ post.sana }}
+            </p>
+            <p>{{ post.matn }}</p>
+            <a href="#" class="btn">Batafsil o'qish →</a>
+        </div>
+    {% endfor %}
+{% endblock %}

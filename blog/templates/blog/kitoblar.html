@@ -1,0 +1,18 @@
+{% extends 'blog/asosiy.html' %}
+
+{% block sarlavha %}Kitoblar{% endblock %}
+
+{% block kontent %}
+
+<h2>📚 Kitoblar ro'yxati</h2>
+
+<ul>
+    {% for kitob in kitoblar %}
+        <li>
+            <strong>{{ kitob.nom }}</strong>
+            — {{ kitob.muallif }}
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

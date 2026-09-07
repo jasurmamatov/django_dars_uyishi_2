@@ -1,0 +1,91 @@
+{% extends 'blog/asosiy.html' %}
+
+{% block sarlavha %}{{ post.sarlavha }}{% endblock %}
+
+{% block kontent %}
+<article class="post-detail">
+    <h1>{{ post.sarlavha }}</h1>
+
+    <div class="post-meta">
+        <p>👤 <strong>Muallif:</strong> {{ post.muallif }}</p>
+        <p>📅 <strong>Sana:</strong> {{ post.yaratilgan_sana|date:"d F Y, H:i" }}</p>
+    </div>
+
+
+    <div class="post-content">
+        {{ post.matn|linebreaks }}
+    </div>
+
+   <div class="post-actions">
+    {% if user == post.muallif %}
+        <a href="{% url 'post_tahrirlash' post.id %}" class="btn">
+            ✏️ Tahrirlash
+        </a>
+        <a href="{% url 'post_ochirish' post.id %}" class="btn btn-danger">
+            🗑️ O'chirish
+        </a>
+    {% endif %}
+
+    <a href="{% url 'bosh_sahifa' %}" class="btn btn-secondary">
+        ⬅ Orqaga
+    </a>
+    <!--  -->
+
+
+
+
+
+
+<!--  -->
+    <hr>
+
+<h2>💬 Izohlar</h2>
+
+{% for izoh in post.izohlar.all %}
+
+    <div class="post-card">
+        <strong>👤 {{ izoh.muallif.username }}</strong>
+
+        <p>{{ izoh.matn }}</p>
+
+        <small>
+            📅 {{ izoh.yaratilgan|date:"d-M-Y H:i" }}
+        </small>
+    </div>
+
+{% empty %}
+
+    <p>Hali izohlar yo‘q.</p>
+
+{% endfor %}
+
+
+{% if user.is_authenticated %}
+
+   
+    <form method="POST"
+          action="{% url 'izoh_qoshish' post.id %}"
+          class="post-form">
+
+        {% csrf_token %}
+
+        {{ forma.as_p }}
+
+        <button type="submit" class="btn">
+            💬 Izoh qoldirish
+        </button>
+
+    </form>
+
+{% else %}
+
+    <p>
+        Izoh qoldirish uchun tizimga kiring.
+    </p>
+
+{% endif %}
+
+
+</div>
+</article>
+{% endblock %}  

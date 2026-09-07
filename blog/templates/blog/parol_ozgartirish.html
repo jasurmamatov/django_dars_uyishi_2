@@ -1,0 +1,99 @@
+{% extends 'blog/asosiy.html' %}
+
+{% block sarlavha %}Parolni O'zgartirish{% endblock %}
+
+{% block kontent %}
+
+<style>
+    .password-card {
+        max-width: 450px;
+        margin: 20px auto;
+        padding: 24px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #334155;
+        font-size: 14px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 14px;
+        box-sizing: border-box;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    .errorlist {
+        color: #ef4444;
+        font-size: 13px;
+        list-style: none;
+        padding: 0;
+        margin: 4px 0 0 0;
+    }
+
+    .alert-success {
+        padding: 10px 14px;
+        background-color: #dcfce7;
+        color: #15803d;
+        border-radius: 8px;
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="post-card password-card">
+    <h2>🔒 Parolni O'zgartirish</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert-success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <ul class="errorlist">
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-submit">Saqlash</button>
+    </form>
+</div>
+
+{% endblock %}

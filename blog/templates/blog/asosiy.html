@@ -4,60 +4,55 @@
 
 <head>
     <meta charset="UTF-8">
-
     <title>{% block sarlavha %}Mening Blogim{% endblock %}</title>
-
     <link rel="stylesheet" href="{% static 'blog/css/uslub.css' %}">
 
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-        }
 
-        .footer {
-            margin-top: 50px;
-            padding: 30px;
-            background: linear-gradient(135deg, #6a11cb, #2575fc);
-            color: white;
-            text-align: center;
-        }
-
-        .footer p {
-            margin: 10px;
-            font-size: 16px;
-        }
-
-        .footer p:last-child {
-            color: #86efac;
-        }
-    </style>
 </head>
 
 <body>
-
     <div class="header">
         <h1>🚀 Mening Ajoyib Blogim</h1>
     </div>
 
     <div class="menu">
         <a href="{% url 'bosh_sahifa' %}">🏠 Bosh Sahifa</a>
-        <a href="{% url 'biz_haqimizda' %}">👥 Biz Haqimizda</a>
-        <a href="{% url 'portfolio' %}">💼 Portfolio</a>
+        <a href="{% url 'ommabop' %}">🔥 Ommabop</a>
         <a href="{% url 'aloqa' %}">📧 Aloqa</a>
-        <a href="{% url 'kitoblar' %}"> Sevimli kitoblar</a>
 
+
+        {% if user.is_authenticated %}
+        <!-- Only if logged in -->
+        <a href="{% url 'post_yaratish' %}">✍️ Yangi Post</a>
+        <a href="{% url 'profil' user.username %}" style="color: rgb(96, 88, 248);">
+            👤 {{ user.username }}
+        </a>
+        <a href="{% url 'chiqish' %}">🚪 Chiqish</a>
+        {% else %}
+        <!-- Only if NOT logged in -->
+        <a href="{% url 'kirish' %}">🔐 Kirish</a>
+        <a href="{% url 'royxatdan_otish' %}">📝 Ro'yxatdan O'tish</a>
+        {% endif %}
+
+        <!-- Always visible -->
+    </div>
+    
     </div>
 
     <div class="content">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
         {% block kontent %}
         {% endblock %}
     </div>
-
-    <div class="footer">
-        <p>&copy; 2024 Mening Blogim. Barcha huquqlar himoyalangan.</p>
-        <p>Django bilan ishlab chiqilgan 💚</p>
-    </div>
-
 </body>
+
 </html>
